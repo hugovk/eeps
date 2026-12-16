@@ -5,8 +5,8 @@ import pytest
 @pytest.mark.parametrize(
     "line",
     [
-        "PEP: 0",
-        "PEP:      12",
+        "EEP: 0",
+        "EEP:      12",
     ],
 )
 def test_validate_pep_number(line: str):
@@ -18,15 +18,15 @@ def test_validate_pep_number(line: str):
     "line",
     [
         "0",
-        "PEP:12",
+        "EEP:12",
         "PEP 0",
         "PEP 12",
-        "PEP:0",
+        "EEP:0",
     ],
 )
 def test_validate_pep_number_invalid_header(line: str):
     warnings = [warning for (_, warning) in check_peps._validate_pep_number(line)]
-    assert warnings == ["PEP must begin with the 'PEP:' header"], warnings
+    assert warnings == ["EEP must begin with the 'EEP:' header"], warnings
 
 
 @pytest.mark.parametrize(

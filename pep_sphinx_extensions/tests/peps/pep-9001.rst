@@ -1,4 +1,4 @@
-PEP: 9001
+EEP: 9001
 Title: Test with authors with no email addresses
 Author: Francis Fussyreverend,
         Javier Soulfulcommodore

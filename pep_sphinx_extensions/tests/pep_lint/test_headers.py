@@ -50,7 +50,7 @@ def test_header_pattern_no_match(test_input):
 
 def test_validate_required_headers():
     found_headers = dict.fromkeys(
-        ("PEP", "Title", "Author", "Status", "Type", "Created")
+        ("EEP", "Title", "Author", "Status", "Type", "Created")
     )
     warnings = [
         warning for (_, warning) in check_peps._validate_required_headers(found_headers)
@@ -59,7 +59,7 @@ def test_validate_required_headers():
 
 
 def test_validate_required_headers_missing():
-    found_headers = dict.fromkeys(("PEP", "Title", "Author", "Type"))
+    found_headers = dict.fromkeys(("EEP", "Title", "Author", "Type"))
     warnings = [
         warning for (_, warning) in check_peps._validate_required_headers(found_headers)
     ]
@@ -71,13 +71,13 @@ def test_validate_required_headers_missing():
 
 def test_validate_required_headers_order():
     found_headers = dict.fromkeys(
-        ("PEP", "Title", "Sponsor", "Author", "Type", "Status", "Replaces", "Created")
+        ("EEP", "Title", "Sponsor", "Author", "Type", "Status", "Replaces", "Created")
     )
     warnings = [
         warning for (_, warning) in check_peps._validate_required_headers(found_headers)
     ]
     assert warnings == [
-        "Headers must be in PEP 12 order. Correct order: PEP, Title, Author, Sponsor, Status, Type, Created, Replaces"
+        "Headers must be in PEP 12 order. Correct order: EEP, Title, Author, Sponsor, Status, Type, Created, Replaces"
     ], warnings
 
 

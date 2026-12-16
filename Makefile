@@ -16,9 +16,9 @@ SPHINXERRORHANDLING = --fail-on-warning --keep-going --warning-file sphinx-warni
 ALLSPHINXOPTS = --builder $(BUILDER) \
                 --jobs $(JOBS) \
                 $(SPHINXOPTS) $(SPHINXERRORHANDLING) \
-                peps $(BUILDDIR) $(SOURCES)
+                eeps $(BUILDDIR) $(SOURCES)
 
-## html           to render PEPs to "pep-NNNN.html" files
+## html           to render PEPs to "eep-NNNN.html" files
 .PHONY: html
 html: venv
 	$(SPHINXBUILD) $(ALLSPHINXOPTS)
@@ -33,10 +33,10 @@ htmlview: html
 htmllive: SPHINXBUILD = PATH=$(VENVDIR)/bin:$$PATH sphinx-autobuild
 # Arbitrarily selected ephemeral port between 49152–65535
 # to avoid conflicts with other processes:
-htmllive: SPHINXERRORHANDLING = --re-ignore="/\.idea/|/venv/|/numerical.rst|/pep-0000.rst|/topic/" --open-browser --delay 0 --port 55302
+htmllive: SPHINXERRORHANDLING = --re-ignore="/\.idea/|/venv/|/numerical.rst|/eep-0000.rst|/topic/" --open-browser --delay 0 --port 55302
 htmllive: _ensure-sphinx-autobuild html
 
-## dirhtml        to render PEPs to "index.html" files within "pep-NNNN" directories
+## dirhtml        to render PEPs to "index.html" files within "eep-NNNN" directories
 .PHONY: dirhtml
 dirhtml: BUILDER = dirhtml
 dirhtml: html

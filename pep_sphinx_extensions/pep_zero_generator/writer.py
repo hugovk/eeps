@@ -31,9 +31,9 @@ if TYPE_CHECKING:
     from pep_sphinx_extensions.pep_zero_generator.parser import PEP
 
 HEADER = """\
-PEP: 0
-Title: Index of Python Enhancement Proposals (PEPs)
-Author: The PEP Editors
+EEP: 0
+Title: Index of EuroPython Enhancement Proposals (EEPs)
+Author: The EEP Editors
 Status: Active
 Type: Informational
 Content-Type: text/x-rst
@@ -41,11 +41,11 @@ Created: 13-Jul-2000
 """
 
 INTRO = """\
-This PEP contains the index of all Python Enhancement Proposals,
-known as PEPs.  PEP numbers are :pep:`assigned <1#pep-editors>`
-by the PEP editors, and once assigned are never changed.  The
-`version control history <https://github.com/python/peps>`_ of
-the PEP texts represent their historical record.
+This EEP contains the index of all EuroPython Enhancement Proposals,
+known as EEPs.  EEP numbers are assigned by the EEP editors, and
+once assigned are never changed.  The
+`version control history <https://github.com/hugovk/eeps>`_ of
+the EEP texts represent their historical record.
 """
 
 
@@ -112,7 +112,7 @@ class PEPZeroWriter:
         self.emit_text("   :class: pep-zero-table")
         self.emit_newline()
         self.emit_text("   * - ")
-        self.emit_text("     - PEP")
+        self.emit_text("     - EEP")
         self.emit_text("     - Title")
         self.emit_text("     - Authors")
         if include_version:
@@ -180,26 +180,33 @@ class PEPZeroWriter:
         self.emit_newline()
 
         # PEPs by topic
-        if is_pep0:
+        has_topics = any(
+            subindex in pep.topic for subindex in SUBINDICES_BY_TOPIC for pep in peps
+        )
+        if is_pep0 and has_topics:
             self.emit_title("Topics")
             self.emit_text(
-                "PEPs for specialist subjects are :doc:`indexed by topic <topic/index>`."
+                "EEPs for specialist subjects are :doc:`indexed by topic <topic/index>`."
             )
             self.emit_newline()
             for subindex in SUBINDICES_BY_TOPIC:
+                if not any(subindex in pep.topic for pep in peps):
+                    continue  # no sub-index page for an empty topic
                 target = (
                     f"topic/{subindex}.html"
                     if builder == "html"
                     else f"../topic/{subindex}/"
                 )
-                self.emit_text(f"* `{subindex.title()} PEPs <{target}>`_")
+                self.emit_text(f"* `{subindex.title()} EEPs <{target}>`_")
                 self.emit_newline()
             self.emit_newline()
 
+        if is_pep0:
+            api_target = "api/peps.json" if builder == "html" else "../api/peps.json"
             self.emit_title("API")
             self.emit_text(
-                "The `PEPS API </api/peps.json>`__ is a JSON file of metadata about "
-                "all the published PEPs. :doc:`Read more here <api/index>`."
+                f"The `EEPs API <{api_target}>`__ is a JSON file of metadata about "
+                "all the published EEPs."
             )
             self.emit_newline()
 
@@ -208,7 +215,7 @@ class PEPZeroWriter:
             self.emit_title("Numerical Index")
             self.emit_text(
                 "The :doc:`numerical index </numerical>` contains "
-                "a table of all PEPs, ordered by number."
+                "a table of all EEPs, ordered by number."
             )
             self.emit_newline()
 
@@ -226,18 +233,18 @@ class PEPZeroWriter:
             dead,
         ) = _classify_peps(peps)
         pep_categories = [
-            ("Process and Meta-PEPs", meta),
-            ("Other Informational PEPs", info),
+            ("Process and Meta-EEPs", meta),
+            ("Other Informational EEPs", info),
             (
-                "Provisional PEPs (provisionally accepted; interface may still change)",
+                "Provisional EEPs (provisionally accepted; interface may still change)",
                 provisional,
             ),
-            ("Accepted PEPs (accepted; may not be implemented yet)", accepted),
-            ("Open PEPs (under consideration)", open_),
-            ("Finished PEPs (done, with a stable interface)", finished),
-            ("Historical Meta-PEPs and Informational PEPs", historical),
-            ("Deferred PEPs (postponed pending further research or updates)", deferred),
-            ("Rejected, Superseded, and Withdrawn PEPs", dead),
+            ("Accepted EEPs (accepted; may not be implemented yet)", accepted),
+            ("Open EEPs (under consideration)", open_),
+            ("Finished EEPs (done, with a stable interface)", finished),
+            ("Historical Meta-EEPs and Informational EEPs", historical),
+            ("Deferred EEPs (postponed pending further research or updates)", deferred),
+            ("Rejected, Superseded, and Withdrawn EEPs", dead),
         ]
         for category, peps_in_category in pep_categories:
             # For sub-indices, only emit categories with entries.
@@ -254,7 +261,7 @@ class PEPZeroWriter:
 
         # Reserved PEP numbers
         if is_pep0:
-            self.emit_title("Reserved PEP Numbers")
+            self.emit_title("Reserved EEP Numbers")
             self.emit_column_headers(include_version=False)
             for number, claimants in sorted(self.RESERVED.items()):
                 self.emit_pep_row(
@@ -268,18 +275,15 @@ class PEPZeroWriter:
             self.emit_newline()
 
         # PEP types key
-        self.emit_title("PEP Types Key")
+        self.emit_title("EEP Types Key")
         for type_ in sorted(TYPE_VALUES):
             self.emit_text(
                 f"* **{type_[0]}** --- *{type_}*: {ABBREVIATED_TYPES[type_]}"
             )
             self.emit_newline()
 
-        self.emit_text(":pep:`More info in PEP 1 <1#pep-types>`.")
-        self.emit_newline()
-
         # PEP status key
-        self.emit_title("PEP Status Key")
+        self.emit_title("EEP Status Key")
         for status in sorted(STATUS_VALUES):
             # Draft PEPs have no status displayed, Active shares a key with Accepted
             status_code = "<No letter>" if status == STATUS_DRAFT else status[0]
@@ -287,9 +291,6 @@ class PEPZeroWriter:
                 f"* **{status_code}** --- *{status}*: {ABBREVIATED_STATUSES[status]}"
             )
             self.emit_newline()
-
-        self.emit_text(":pep:`More info in PEP 1 <1#pep-review-resolution>`.")
-        self.emit_newline()
 
         if is_pep0:
             # PEP owners

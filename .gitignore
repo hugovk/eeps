@@ -1,5 +1,5 @@
 # PEPs
-pep-0000.rst
+eep-0000.rst
 peps.rss
 topic
 /build
@@ -25,7 +25,7 @@ coverage.xml
 
 # Builds
 /sphinx-warnings.txt
-/peps/numerical.rst
+/eeps/numerical.rst
 /.DS_Store
-/peps/.DS_Store
+/eeps/.DS_Store
 *.bkp

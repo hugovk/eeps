@@ -41,6 +41,9 @@ def generate_subindices(
     docnames: list[str],
     env: BuildEnvironment,
 ) -> None:
+    if not any(topic.lower() in pep.topic for topic in subindices for pep in peps):
+        return  # no topics in use, so no topic index
+
     # create topic directory
     os.makedirs(os.path.join(env.srcdir, "topic"), exist_ok=True)
 
@@ -48,16 +51,18 @@ def generate_subindices(
     generate_topic_contents(docnames, env)
 
     for subindex, additional_description in subindices.items():
-        header_text = f"{subindex.title()} PEPs"
+        header_text = f"{subindex.title()} EEPs"
         header_line = "#" * len(header_text)
         header = header_text + "\n" + header_line + "\n"
 
         topic = subindex.lower()
         filtered_peps = [pep for pep in peps if topic in pep.topic]
+        if not filtered_peps:
+            continue  # don't create an empty, title-less sub-index page
         subindex_intro = f"""\
-This is the index of all Python Enhancement Proposals (PEPs) labelled
+This is the index of all EuroPython Enhancement Proposals (EEPs) labelled
 under the '{subindex.title()}' topic. This is a sub-index of :pep:`0`,
-the PEP index.
+the EEP index.
 
 {additional_description}
 """

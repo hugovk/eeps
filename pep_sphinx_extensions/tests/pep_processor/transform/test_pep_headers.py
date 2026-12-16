@@ -22,8 +22,8 @@ from pep_sphinx_extensions.pep_zero_generator.constants import (
 
 def _render_pep_headers(post_history, *, discussions_to=""):
     document = publish_doctree(
-        f"PEP: 9000\nTitle: Test PEP\n{discussions_to}Status: Draft\n{post_history}",
-        source_path="pep-9000.rst",
+        f"EEP: 9000\nTitle: Test PEP\n{discussions_to}Status: Draft\n{post_history}",
+        source_path="eep-9000.rst",
         parser=Parser(rfc2822=True),
         settings_overrides={"docinfo_xform": False},
     )
@@ -239,7 +239,7 @@ def test_make_link_pretty(test_input, expected):
         (STATUS_FINAL, "Accepted and implementation complete, or no longer active"),
         (STATUS_REJECTED, "Formally declined and will not be accepted"),
         ("April Fool!", "Formally declined and will not be accepted"),
-        (STATUS_SUPERSEDED, "Replaced by another succeeding PEP"),
+        (STATUS_SUPERSEDED, "Replaced by another succeeding EEP"),
         (STATUS_WITHDRAWN, "Removed from consideration by sponsor or authors"),
         (STATUS_PROVISIONAL, "Provisionally accepted but additional feedback needed"),
     ],
@@ -260,17 +260,17 @@ def test_abbreviate_status_unknown():
     [
         (
             TYPE_INFO,
-            "Non-normative PEP containing background, guidelines or other information "
+            "Non-normative EEP containing background, guidelines or other information "
             "relevant to the Python ecosystem",
         ),
         (
             TYPE_PROCESS,
-            "Normative PEP describing or proposing a change to a Python community "
+            "Normative EEP describing or proposing a change to a Python community "
             "process, workflow or governance",
         ),
         (
             TYPE_STANDARDS,
-            "Normative PEP with a new feature for Python, implementation change for "
+            "Normative EEP with a new feature for Python, implementation change for "
             "CPython or interoperability standard for the ecosystem",
         ),
     ],

@@ -31,16 +31,16 @@ ABBREVIATED_STATUSES = {
     STATUS_FINAL: "Accepted and implementation complete, or no longer active",
     STATUS_WITHDRAWN: "Removed from consideration by sponsor or authors",
     STATUS_REJECTED: "Formally declined and will not be accepted",
-    STATUS_SUPERSEDED: "Replaced by another succeeding PEP",
+    STATUS_SUPERSEDED: "Replaced by another succeeding EEP",
     STATUS_PROVISIONAL: "Provisionally accepted but additional feedback needed",
 }
 
 ABBREVIATED_TYPES = {
-    TYPE_STANDARDS: "Normative PEP with a new feature for Python, implementation "
+    TYPE_STANDARDS: "Normative EEP with a new feature for Python, implementation "
     "change for CPython or interoperability standard for the ecosystem",
-    TYPE_INFO: "Non-normative PEP containing background, guidelines or other "
+    TYPE_INFO: "Non-normative EEP containing background, guidelines or other "
     "information relevant to the Python ecosystem",
-    TYPE_PROCESS: "Normative PEP describing or proposing a change to a Python "
+    TYPE_PROCESS: "Normative EEP describing or proposing a change to a Python "
     "community process, workflow or governance",
 }
 
@@ -57,7 +57,7 @@ class PEPHeaders(transforms.Transform):
     default_priority = 330
 
     def apply(self) -> None:
-        if not Path(self.document["source"]).match("pep-*"):
+        if not Path(self.document["source"]).match("eep-*"):
             return  # not a PEP file, exit early
 
         if not len(self.document):
@@ -74,8 +74,8 @@ class PEPHeaders(transforms.Transform):
 
         # PEP number should be the first field
         pep_field = header[0]
-        if pep_field[0].astext().lower() != "pep":
-            raise PEPParsingError("Document does not contain an RFC-2822 'PEP' header!")
+        if pep_field[0].astext().lower() != "eep":
+            raise PEPParsingError("Document does not contain an RFC-2822 'EEP' header!")
 
         # Extract PEP number
         pep_num_str = pep_field[1].astext()
@@ -83,7 +83,7 @@ class PEPHeaders(transforms.Transform):
             pep_num = int(pep_num_str)
         except ValueError:
             raise PEPParsingError(
-                f"PEP header must contain an integer. '{pep_num_str}' is invalid!"
+                f"EEP header must contain an integer. '{pep_num_str}' is invalid!"
             )
 
         # Special processing for PEP 0.

@@ -32,12 +32,12 @@ if TYPE_CHECKING:
 
 # get the directory with the PEP sources
 ROOT_DIR = Path(__file__).resolve().parent
-PEP_ROOT = ROOT_DIR / "peps"
+PEP_ROOT = ROOT_DIR / "eeps"
 
 # See PEP 12 for the order
 # Note we retain "BDFL-Delegate"
 ALL_HEADERS = (
-    "PEP",
+    "EEP",
     "Title",
     "Author",
     "Sponsor",
@@ -55,7 +55,7 @@ ALL_HEADERS = (
     "Superseded-By",
     "Resolution",
 )
-REQUIRED_HEADERS = frozenset({"PEP", "Title", "Author", "Status", "Type", "Created"})
+REQUIRED_HEADERS = frozenset({"EEP", "Title", "Author", "Status", "Type", "Created"})
 
 # See PEP 1 for the full list
 ALL_STATUSES = frozenset(
@@ -105,7 +105,7 @@ def check(filenames: Sequence[str] = (), /) -> int:
     if filenames:
         filenames = map(Path, filenames)
     else:
-        filenames = PEP_ROOT.glob("pep-????.rst")
+        filenames = PEP_ROOT.glob("eep-????.rst")
     if (count := sum(map(check_file, filenames))) > 0:
         s = "s" * (count != 1)
         print(f"check-peps failed: {count} error{s}", file=sys.stderr)
@@ -127,7 +127,7 @@ def check_file(filename: Path, /) -> int:
 def check_peps(filename: Path, lines: Sequence[str], /) -> MessageIterator:
     yield from check_headers(lines)
     for line_num, line in enumerate(lines, start=1):
-        if filename.stem.removeprefix("pep-") in SKIP_DIRECT_PEP_LINK_CHECK:
+        if filename.stem.removeprefix("eep-") in SKIP_DIRECT_PEP_LINK_CHECK:
             continue
         yield from check_direct_links(line_num, line.lstrip())
 
@@ -249,14 +249,14 @@ def _validate_required_headers(found_headers: KeysView[str]) -> MessageIterator:
 
 
 def _validate_pep_number(line: str) -> MessageIterator:
-    """'PEP' header must be a number 1-9999"""
+    """'EEP' header must be a number 1-9999"""
 
-    if not line.startswith("PEP: "):
-        yield 1, "PEP must begin with the 'PEP:' header"
+    if not line.startswith("EEP: "):
+        yield 1, "EEP must begin with the 'EEP:' header"
         return
 
-    pep_number = line.removeprefix("PEP: ").lstrip()
-    yield from _pep_num(1, pep_number, "'PEP:' header")
+    pep_number = line.removeprefix("EEP: ").lstrip()
+    yield from _pep_num(1, pep_number, "'EEP:' header")
 
 
 def _validate_title(line_num: int, line: str) -> MessageIterator:

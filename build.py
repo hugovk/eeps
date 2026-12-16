@@ -30,7 +30,7 @@ def create_parser():
         action="store_const",
         dest="builder",
         const="html",
-        help='Render PEPs to "pep-NNNN.html" files (default). '
+        help='Render PEPs to "eep-NNNN.html" files (default). '
         'Cannot be used with "-d" or "-l".',
     )
     builders.add_argument(
@@ -39,7 +39,7 @@ def create_parser():
         action="store_const",
         dest="builder",
         const="dirhtml",
-        help='Render PEPs to "index.html" files within "pep-NNNN" directories. '
+        help='Render PEPs to "index.html" files within "eep-NNNN" directories. '
         'Cannot be used with "-f" or "-l".',
     )
 
@@ -54,8 +54,8 @@ def create_parser():
 
 
 def create_index_file(html_root: Path, builder: str) -> None:
-    """Copies PEP 0 to the root index.html so that /peps/ works."""
-    pep_zero_file = "pep-0000.html" if builder == "html" else "pep-0000/index.html"
+    """Copies EEP 0 to the root index.html so that /eeps/ works."""
+    pep_zero_file = "eep-0000.html" if builder == "html" else "eep-0000/index.html"
     try:
         pep_zero_text = html_root.joinpath(pep_zero_file).read_text(encoding="utf-8")
     except FileNotFoundError:
@@ -70,7 +70,7 @@ if __name__ == "__main__":
     args = create_parser()
 
     root_directory = Path(__file__).resolve().parent
-    source_directory = root_directory / "peps"
+    source_directory = root_directory / "eeps"
     build_directory = root_directory / args.output_dir
 
     # builder configuration

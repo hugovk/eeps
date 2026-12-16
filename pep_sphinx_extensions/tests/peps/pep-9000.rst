@@ -1,4 +1,4 @@
-PEP: 9000
+EEP: 9000
 Title: Test with authors with email addresses
 Author: Francis Fussyreverend <one@example.com>,
         Javier Soulfulcommodore <two@example.com>

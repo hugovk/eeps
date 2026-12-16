@@ -17,7 +17,7 @@ build:
 
 sphinx:
   builder: dirhtml
-  configuration: peps/conf.py
+  configuration: eeps/conf.py
 
 search:
   ignore: ['*']

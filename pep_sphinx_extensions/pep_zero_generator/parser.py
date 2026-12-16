@@ -11,6 +11,7 @@ from pathlib import Path
 from pep_sphinx_extensions.discussions import discourse_topic_url
 from pep_sphinx_extensions.pep_zero_generator.constants import (
     ACTIVE_ALLOWED,
+    BASE_URL,
     HIDE_STATUS,
     SPECIAL_STATUSES,
     STATUS_ACTIVE,
@@ -43,7 +44,7 @@ class PEP:
     """
 
     # The required RFC 822 headers for all PEPs.
-    required_headers = {"PEP", "Title", "Author", "Status", "Type", "Created"}
+    required_headers = {"EEP", "Title", "Author", "Status", "Type", "Created"}
 
     def __init__(self, filename: Path):
         """Init object from an open PEP file object.
@@ -63,7 +64,7 @@ class PEP:
             )
 
         try:
-            self.number = int(metadata["PEP"])
+            self.number = int(metadata["EEP"])
         except ValueError:
             _raise_pep_error(self, "PEP number isn't an integer")
 
@@ -191,7 +192,7 @@ class PEP:
             "superseded_by": self.superseded_by,
             # extra non-header keys for use in ``peps.json``
             "author_names": tuple(self._author_names),
-            "url": f"https://peps.python.org/pep-{self.number:0>4}/",
+            "url": f"{BASE_URL}eep-{self.number:0>4}/",
         }
 
 

@@ -13,7 +13,7 @@ class PEPContents(transforms.Transform):
     default_priority = 380
 
     def apply(self) -> None:
-        if not Path(self.document["source"]).match("pep-*"):
+        if not Path(self.document["source"]).match("eep-*"):
             return  # not a PEP file, exit early
         # Create the contents placeholder section
         contents_section = nodes.section("")

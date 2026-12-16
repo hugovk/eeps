@@ -10,7 +10,7 @@ class PEPReferenceRoleTitleText(transforms.Transform):
     default_priority = 730
 
     def apply(self) -> None:
-        if not Path(self.document["source"]).match("pep-*"):
+        if not Path(self.document["source"]).match("eep-*"):
             return  # not a PEP file, exit early
         for node in self.document.findall(nodes.reference):
             if "_title_tuple" not in node:
@@ -18,10 +18,12 @@ class PEPReferenceRoleTitleText(transforms.Transform):
 
             # get pep number and section target (fragment)
             pep_num, fragment = node.attributes.pop("_title_tuple")
-            filename = f"pep-{pep_num:0>4}"
+            filename = f"eep-{pep_num:0>4}"
 
             # Cache target_ids
             env = self.document.settings.env
+            if filename not in env.titles:
+                continue  # referenced document doesn't exist
             try:
                 target_ids = env.document_ids[filename]
             except KeyError:

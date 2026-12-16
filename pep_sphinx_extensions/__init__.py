@@ -24,6 +24,7 @@ from pep_sphinx_extensions.pep_processor.parsing import (
     pep_role,
 )
 from pep_sphinx_extensions.pep_processor.transforms import pep_footer, pep_references
+from pep_sphinx_extensions.pep_zero_generator.constants import BASE_URL
 from pep_sphinx_extensions.pep_zero_generator.pep_index_generator import create_pep_zero
 
 if TYPE_CHECKING:
@@ -34,7 +35,7 @@ def _update_config_for_builder(app: Sphinx) -> None:
     app.env.document_ids = {}  # For PEPReferenceRoleTitleText
     app.env.settings["builder"] = app.builder.name
     if app.builder.name == "dirhtml":
-        app.env.settings["pep_url"] = "pep-{:0>4}/"
+        app.env.settings["pep_url"] = "eep-{:0>4}/"
 
     app.connect("build-finished", _post_build)  # Post-build tasks
 
@@ -56,7 +57,9 @@ def _post_build(app: Sphinx, exception: Exception | None) -> None:
 def set_description(
     app: Sphinx, pagename: str, templatename: str, context: dict[str, Any], doctree
 ) -> None:
-    if not pagename.startswith("pep-"):
+    context["base_url"] = BASE_URL
+
+    if not pagename.startswith("eep-"):
         return
 
     full_path = Path(app.doctreedir) / f"{pagename}.doctree"
@@ -66,16 +69,16 @@ def set_description(
             abstract = abstract[:253] + "..."
         context["description"] = html.escape(abstract)
     else:
-        context["description"] = "Python Enhancement Proposals (PEPs)"
+        context["description"] = "EuroPython Enhancement Proposals (EEPs)"
 
-    if pagename != "pep-0000":
+    if pagename != "eep-0000":
         context.update(pep_footer.get_page_footer_context(pagename))
 
 
 def setup(app: Sphinx) -> dict[str, bool]:
     """Initialize Sphinx extension."""
 
-    environment.default_settings["pep_url"] = "pep-{:0>4}.html"
+    environment.default_settings["pep_url"] = "eep-{:0>4}.html"
     environment.default_settings["halt_level"] = 2  # Fail on Docutils warning
 
     # Register plugin logic

@@ -1,4 +1,4 @@
-PEP: 9003
+EEP: 9003
 Title: Test with author using a different email than in PEP 9000
 Author: Francis Fussyreverend <different@example.com>,
         Javier Soulfulcommodore <two@example.com>

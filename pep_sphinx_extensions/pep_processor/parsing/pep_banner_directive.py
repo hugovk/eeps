@@ -67,12 +67,12 @@ class CanonicalDocBanner(PEPBanner):
     """Insert an admonition pointing readers to a PEP's canonical docs."""
 
     admonition_pre_template = (
-        "This PEP is a historical document. "
+        "This EEP is a historical document. "
         "The up-to-date, canonical documentation can now be found "
         "at {link_content}."
     )
     admonition_pre_text = (
-        "This PEP is a historical document. "
+        "This EEP is a historical document. "
         "The up-to-date, canonical documentation can now be found elsewhere."
     )
     admonition_post_text = "See :pep:`1` for how to propose changes."
@@ -83,12 +83,12 @@ class CanonicalPyPASpecBanner(PEPBanner):
     """Insert a specialized admonition for PyPA packaging specifications."""
 
     admonition_pre_template = (
-        "This PEP is a historical document. "
+        "This EEP is a historical document. "
         "The up-to-date, canonical spec, {link_content}, is maintained on "
         f"the `PyPA specs page <{PYPA_SPEC_BASE_URL}>`__."
     )
     admonition_pre_text = (
-        "This PEP is a historical document. "
+        "This EEP is a historical document. "
         "The up-to-date, canonical specifications are maintained on "
         f"the `PyPA specs page <{PYPA_SPEC_BASE_URL}>`__."
     )
@@ -104,7 +104,7 @@ class CanonicalTypingSpecBanner(PEPBanner):
     """Insert a specialized admonition for the typing specification."""
 
     admonition_pre_template = (
-        "This PEP is a historical document: see {link_content} for up-to-date "
+        "This EEP is a historical document: see {link_content} for up-to-date "
         "specs and documentation. Canonical typing specs are maintained at "
         f"the `typing specs site <{TYPING_SPEC_BASE_URL}>`__; "
         "runtime typing behaviour is described in the CPython documentation."
@@ -123,27 +123,27 @@ class DeprecatedBanner(PEPBanner):
 
     admonition_class = nodes.warning
     admonition_pre_template = "{link_content}"
-    admonition_pre_text = "This PEP has been deprecated."
+    admonition_pre_text = "This EEP has been deprecated."
     css_classes = ["sticky-banner", "deprecated"]
 
 
 class RejectedBanner(DeprecatedBanner):
     """Insert an admonition for rejected PEPs."""
 
-    admonition_pre_text = "This PEP has been rejected."
+    admonition_pre_text = "This EEP has been rejected."
     css_classes = ["sticky-banner", "deprecated", "rejected"]
 
 
 class SupersededBanner(PEPBanner):
     """Insert an admonition for superseded PEPs."""
 
-    admonition_pre_template = "This PEP has been superseded by :pep:`{link_content}`."
-    admonition_pre_text = "This PEP has been superseded."
+    admonition_pre_template = "This EEP has been superseded by :pep:`{link_content}`."
+    admonition_pre_text = "This EEP has been superseded."
     css_classes = ["sticky-banner", "deprecated", "superseded"]
 
 
 class WithdrawnBanner(PEPBanner):
     """Insert an admonition for withdrawn PEPs."""
 
-    admonition_pre_text = "This PEP has been withdrawn."
+    admonition_pre_text = "This EEP has been withdrawn."
     css_classes = ["sticky-banner", "deprecated", "withdrawn"]

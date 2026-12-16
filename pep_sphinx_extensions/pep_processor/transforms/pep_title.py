@@ -12,14 +12,14 @@ class PEPTitle(transforms.Transform):
     default_priority = 335
 
     def apply(self) -> None:
-        if not Path(self.document["source"]).match("pep-*"):
+        if not Path(self.document["source"]).match("eep-*"):
             return  # not a PEP file, exit early
 
         # Directory to hold the PEP's RFC2822 header details, to extract a title string
         pep_header_details = {}
 
         # Iterate through the header fields, which are the first section of the document
-        desired_fields = {"PEP", "Title"}
+        desired_fields = {"EEP", "Title"}
         fields_to_remove = []
         for field in self.document[0]:
             # Hold details of the attribute's tag against its details
@@ -37,10 +37,10 @@ class PEPTitle(transforms.Transform):
                 break
 
         # Create the title string for the PEP
-        pep_number = int(pep_header_details["PEP"])
+        pep_number = int(pep_header_details["EEP"])
         pep_title = pep_header_details["Title"]
         pep_title_string = (
-            f"PEP {pep_number} -- {pep_title}"  # double hyphen for en dash
+            f"EEP {pep_number} -- {pep_title}"  # double hyphen for en dash
         )
 
         # Generate the title section node and its properties

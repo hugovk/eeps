@@ -28,7 +28,7 @@ class PEPRole(roles.ReferenceRole):
         if self.has_explicit_title:
             title = self.title
         else:
-            title = f"PEP {pep_num}"
+            title = f"EEP {pep_num}"
 
         return [
             nodes.reference(

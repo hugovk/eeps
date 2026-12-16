@@ -16,7 +16,7 @@ class PEPFooter(transforms.Transform):
 
     def apply(self) -> None:
         pep_source_path = Path(self.document["source"])
-        if not pep_source_path.match("pep-????.???"):
+        if not pep_source_path.match("eep-????.???"):
             return  # not a PEP file, exit early
 
         # Iterate through sections from the end of the document
@@ -42,14 +42,14 @@ def get_page_footer_context(pep_stem: str) -> dict[str, str]:
     """Template context for the page footer, rendered by ``page.html``."""
     context = {
         "source_link": (
-            f"https://github.com/python/peps/blob/main/peps/{pep_stem}.rst"
+            f"https://github.com/hugovk/eeps/blob/main/eeps/{pep_stem}.rst"
         ),
     }
     iso_time = _LAST_MODIFIED_TIMES.get(pep_stem, "")
     if iso_time:
         context["last_modified"] = iso_time
         context["commit_link"] = (
-            f"https://github.com/python/peps/commits/main/peps/{pep_stem}.rst"
+            f"https://github.com/hugovk/eeps/commits/main/eeps/{pep_stem}.rst"
         )
     return context
 
@@ -62,19 +62,19 @@ def _get_last_modified_timestamps():
         return {}
     all_modified = ret.stdout
 
-    # remove "peps/" prefix from file names
-    all_modified = all_modified.replace("\npeps/", "\n")
+    # remove "eeps/" prefix from file names
+    all_modified = all_modified.replace("\neeps/", "\n")
 
     # set up the dictionary with the *current* files
-    peps_dir = Path(__file__, "..", "..", "..", "..", "peps").resolve()
-    last_modified = {path.stem: "" for path in peps_dir.glob("pep-????.rst")}
+    peps_dir = Path(__file__, "..", "..", "..", "..", "eeps").resolve()
+    last_modified = {path.stem: "" for path in peps_dir.glob("eep-????.rst")}
 
     # iterate through newest to oldest, updating per file timestamps
     change_sets = all_modified.removeprefix("#").split("#")
     for change_set in change_sets:
         timestamp, files = change_set.split("\n", 1)
         for file in files.strip().split("\n"):
-            if not file.startswith("pep-") or not file.endswith((".rst", ".txt")):
+            if not file.startswith("eep-") or not file.endswith((".rst", ".txt")):
                 continue  # not a PEP
             file = file[:-4]
             if last_modified.get(file) != "":

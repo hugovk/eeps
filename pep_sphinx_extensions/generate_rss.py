@@ -11,11 +11,9 @@ from pathlib import Path
 
 from docutils import nodes
 
-RSS_DESCRIPTION = (
-    "Newest Python Enhancement Proposals (PEPs): "
-    "Information on new language features "
-    "and some meta-information like release procedure and schedules."
-)
+from pep_sphinx_extensions.pep_zero_generator.constants import BASE_URL
+
+RSS_DESCRIPTION = "Newest EuroPython Enhancement Proposals (EEPs)."
 
 
 def _format_rfc_2822(datetime: dt.datetime) -> str:
@@ -74,18 +72,18 @@ def pep_abstract(document: nodes.document) -> str:
 def _generate_items(doctree_dir: Path):
     # get list of peps with creation time (from "Created:" string in pep source)
     peps_with_dt = sorted(
-        (pep_creation(path), path) for path in doctree_dir.glob("pep-????.doctree")
+        (pep_creation(path), path) for path in doctree_dir.glob("eep-????.doctree")
     )
 
     # generate rss items for 10 most recent peps (in reverse order)
     for datetime, full_path in reversed(peps_with_dt[-10:]):
         try:
-            pep_num = int(get_from_doctree(full_path, "PEP"))
+            pep_num = int(get_from_doctree(full_path, "EEP"))
         except ValueError:
             continue
 
         title = get_from_doctree(full_path, "Title")
-        url = f"https://peps.python.org/pep-{pep_num:0>4}/"
+        url = f"{BASE_URL}eep-{pep_num:0>4}/"
         abstract = get_from_doctree(full_path, "Abstract")
         author = get_from_doctree(full_path, "Author")
         if "@" in author or " at " in author:
@@ -98,7 +96,7 @@ def _generate_items(doctree_dir: Path):
 
         item = f"""\
     <item>
-      <title>PEP {pep_num}: {escape(title, quote=False)}</title>
+      <title>EEP {pep_num}: {escape(title, quote=False)}</title>
       <link>{escape(url, quote=False)}</link>
       <description>{escape(abstract, quote=False)}</description>
       <author>{escape(joined_authors, quote=False)}</author>
@@ -116,10 +114,10 @@ def create_rss_feed(doctree_dir: Path, output_dir: Path):
 <?xml version='1.0' encoding='UTF-8'?>
 <rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
   <channel>
-    <title>Newest Python PEPs</title>
-    <link>https://peps.python.org/</link>
+    <title>Newest EEPs</title>
+    <link>{BASE_URL}</link>
     <description>{RSS_DESCRIPTION}</description>
-    <atom:link href="https://peps.python.org/peps.rss" rel="self"/>
+    <atom:link href="{BASE_URL}peps.rss" rel="self"/>
     <docs>https://cyber.harvard.edu/rss/rss.html</docs>
     <language>en</language>
     <lastBuildDate>{last_build_date}</lastBuildDate>

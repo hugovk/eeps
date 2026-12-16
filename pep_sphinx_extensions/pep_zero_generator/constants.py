@@ -1,5 +1,8 @@
 """Holds type and status constants for PEP 0 generation."""
 
+# Where the rendered site is published, with a trailing slash
+BASE_URL = "https://hugovk.dev/eeps/"
+
 STATUS_ACCEPTED = "Accepted"
 STATUS_ACTIVE = "Active"
 STATUS_DEFERRED = "Deferred"

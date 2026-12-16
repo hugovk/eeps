@@ -43,9 +43,9 @@ def _parse_peps(path: Path) -> list[parser.PEP]:
     for file_path in path.iterdir():
         if not file_path.is_file():
             continue  # Skip directories etc.
-        if file_path.match("pep-0000*"):
+        if file_path.match("eep-0000*"):
             continue  # Skip pre-existing PEP 0 files
-        if file_path.match("pep-????.rst"):
+        if file_path.match("eep-????.rst"):
             pep = parser.PEP(path.joinpath(file_path).absolute())
             peps.append(pep)
 
@@ -92,7 +92,7 @@ def create_pep_zero(app: Sphinx, env: BuildEnvironment, docnames: list[str]) -> 
     pep0_text = writer.PEPZeroWriter(release_peps).write_pep0(
         peps, builder=env.settings["builder"]
     )
-    pep0_path = subindices.update_sphinx("pep-0000", pep0_text, docnames, env)
+    pep0_path = subindices.update_sphinx("eep-0000", pep0_text, docnames, env)
     peps.append(parser.PEP(pep0_path))
 
     subindices.generate_subindices(

@@ -40,8 +40,6 @@ repos:
 
       # - id: check-ast
       #   name: "Check Python AST"
-      - id: check-json
-        name: "Check JSON"
       - id: check-toml
         name: "Check TOML"
       - id: check-yaml
@@ -54,7 +52,7 @@ repos:
         name: "Format with Black"
         args:
           - '--target-version=py311'
-        exclude: '^peps/'
+        exclude: '^eeps/'
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.6
@@ -63,7 +61,7 @@ repos:
         name: "Lint with Ruff"
         args:
           - '--exit-non-zero-on-fix'
-        exclude: '^peps/'
+        exclude: '^eeps/'
 
   - repo: https://github.com/python-jsonschema/check-jsonschema
     rev: 0.38.0
@@ -135,7 +133,7 @@ repos:
         name: "Check PEPs for metadata and content enforcement"
         entry: "python check-peps.py"
         language: "python"
-        files: '^peps/pep-\d{4}\.rst$'
+        files: '^eeps/eep-\d{4}\.rst$'
         require_serial: true
 
       # Hook to regenerate release schedules
