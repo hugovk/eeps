@@ -94,9 +94,8 @@ def setup(app: Sphinx) -> dict[str, bool]:
         "dirhtml", pep_html_translator.PEPTranslator
     )  # Docutils Node Visitor overrides (dirhtml builder)
 
-    app.add_role(
-        "pep", pep_role.PEPRole(), override=True
-    )  # Transform PEP references to links
+    # :eep: links to local EEPs; :pep: is Sphinx's own role, linking to peps.python.org
+    app.add_role("eep", pep_role.PEPRole())
 
     app.add_post_transform(pep_references.PEPReferenceRoleTitleText)
     app.add_post_transform(pep_references.PEPIntersphinxTitleText)

@@ -1,15 +1,89 @@
 EEP: 2027
 Title: EuroPython 2027
 Author: Hugo van Kemenade
-Status: Draft
+Status: Active
 Type: Informational
+Topic: Release
 Created: 16-Dec-2026
+EuroPython-Version: 2027
+EuroPython-Location: Kraków
 
 
 Abstract
 ========
 
-This is a placeholder EuroPython Enhancement Proposal (EEP).
+This document describes the development and release schedule for EuroPython 2027.
+
+Release manager and crew
+========================
+
+- Chair: Artur Czepiel
+- Vice chair: Hugo van Kemenade
+- Board member: Daria Linhart Grudzień
+- Board member: George Margaritis
+- Board member: Jake Balas
+- Board member: Kshitijaa Jaglan
+- Organisers: `dozens <https://ep2026.europython.eu/thank-you/>`__
+- Onsite volunteers: `dozens more <https://ep2026.europython.eu/volunteering/>`__
+
+
+Release schedule
+================
+
+Planning
+--------
+
+The dates below use a 8-month development period that results in a 12-month
+release cadence between conferences, as defined by :eep:`602`.
+
+Actual:
+
+- EuroPython Society General Assembly: Sunday, 2026-12-13
+- Dates and location announced: TBA, 2026-12-xx
+
+Expected:
+
+- Sponsor packages open: TBA, 2027-xx-xx
+- Volunteer and organiser sign-ups open: TBA, 2027-xx-xx
+- EuroPython CFP start (alpha 1): TBA, 2027-xx-xx
+- EuroPython CFP end (beta 1, feature freeze): TBA, 2027-xx-xx
+- Community voting start: TBA, 2027-xx-xx
+- Community voting end: TBA, 2027-xx-xx
+- Tickets on sale: TBA, 2027-xx-xx
+- Financial aid applications open: TBA, 2027-xx-xx
+- Financial aid grant notifications: TBA, 2027-xx-xx
+- Speaker notifications: TBA, 2027-xx-xx
+- Financial aid applications close: TBA, 2027-xx-xx
+- Schedule published (release candidate): TBA, 2027-xx-xx
+- Sponsor sign-up deadline: TBA, 2027-xx-xx
+- Late bird tickets on sale: TBA, 2027-xx-xx
+
+
+Conference week
+---------------
+
+Expected:
+
+- EuroPython tutorial 1: Monday, 2027-07-19
+- EuroPython tutorial 2: Tuesday, 2027-07-20
+- EuroPython talks 1 (final): Wednesday, 2027-07-21
+- EuroPython talks 2: Thursday, 2027-07-22
+- EuroPython talks 3: Friday, 2027-07-23
+- EuroPython sprints 1 (bugfix): Saturday, 2027-07-24
+- EuroPython sprints 2: Sunday, 2027-07-25
+
+Post conference
+---------------
+
+Expected:
+
+- Recordings published (2027.1): TBA, 2027-xx-xx
+- Post-conference survey (end of life): TBA, 2027-xx-xx
+
+Source-only security fix releases
+---------------------------------
+
+Provided irregularly on an as-needed basis.
 
 
 Copyright

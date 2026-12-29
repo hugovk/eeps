@@ -137,7 +137,7 @@ class RejectedBanner(DeprecatedBanner):
 class SupersededBanner(PEPBanner):
     """Insert an admonition for superseded PEPs."""
 
-    admonition_pre_template = "This EEP has been superseded by :pep:`{link_content}`."
+    admonition_pre_template = "This EEP has been superseded by :eep:`{link_content}`."
     admonition_pre_text = "This EEP has been superseded."
     css_classes = ["sticky-banner", "deprecated", "superseded"]
 

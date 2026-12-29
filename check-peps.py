@@ -49,13 +49,15 @@ ALL_HEADERS = (
     "Topic",
     "Requires",
     "Created",
+    "EuroPython-Version",
+    "EuroPython-Location",
     "Python-Version",
     "Post-History",
     "Replaces",
     "Superseded-By",
     "Resolution",
 )
-REQUIRED_HEADERS = frozenset({"EEP", "Title", "Author", "Status", "Type", "Created"})
+REQUIRED_HEADERS = frozenset({"EEP", "Title", "Status", "Type"})
 
 # See PEP 1 for the full list
 ALL_STATUSES = frozenset(

@@ -14,5 +14,6 @@ This is an internal Sphinx page; please go to the :doc:`EEP Index <eep-0000>`.
    :glob:
    :caption: EEP Table of Contents (needed for Sphinx):
 
+   topic/*
    numerical
    eep-*

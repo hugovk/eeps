@@ -44,7 +44,7 @@ class PEP:
     """
 
     # The required RFC 822 headers for all PEPs.
-    required_headers = {"EEP", "Title", "Author", "Status", "Type", "Created"}
+    required_headers = {"EEP", "Title", "Status", "Type"}
 
     def __init__(self, filename: Path):
         """Init object from an open PEP file object.
@@ -104,10 +104,12 @@ class PEP:
             _raise_pep_error(self, msg, pep_num=True)
         self.status: str = status
 
-        # Parse PEP authors
-        self.authors: list[_Author] = _parse_author(metadata["Author"])
-        if not self.authors:
-            raise _raise_pep_error(self, "no authors found", pep_num=True)
+        # Parse PEP authors (optional)
+        self.authors: list[_Author] = []
+        if metadata["Author"] is not None:
+            self.authors = _parse_author(metadata["Author"])
+            if not self.authors:
+                raise _raise_pep_error(self, "no authors found", pep_num=True)
 
         # Topic (for sub-indices)
         _topic = metadata.get("Topic", "").lower().split(",")

@@ -88,8 +88,8 @@ class PEPZeroWriter:
         python_version: str | None = None,
     ) -> None:
         self.emit_text(f"   * - {shorthand}")
-        self.emit_text(f"     - :pep:`{number} <{number}>`")
-        self.emit_text(f"     - :pep:`{title.replace('`', '')} <{number}>`")
+        self.emit_text(f"     - :eep:`{number} <{number}>`")
+        self.emit_text(f"     - :eep:`{title.replace('`', '')} <{number}>`")
         self.emit_text(f"     - {authors}")
         if python_version is not None:
             linked_versions = []
@@ -98,7 +98,7 @@ class PEPZeroWriter:
                 release_pep = self.release_peps.get(version)
 
                 if release_pep is not None:
-                    linked_versions.append(f":pep:`{version} <{release_pep}>`")
+                    linked_versions.append(f":eep:`{version} <{release_pep}>`")
                 else:
                     linked_versions.append(version)
 
@@ -295,7 +295,9 @@ class PEPZeroWriter:
         if is_pep0:
             # PEP owners
             authors_dict = _verify_email_addresses(peps)
-            max_name_len = max(len(author_name) for author_name in authors_dict)
+            max_name_len = max(
+                (len(author_name) for author_name in authors_dict), default=len("Name")
+            )
             self.emit_title("Authors/Owners")
             self.emit_author_table_separator(max_name_len)
             self.emit_text(f"{'Name':{max_name_len}}  Email Address")

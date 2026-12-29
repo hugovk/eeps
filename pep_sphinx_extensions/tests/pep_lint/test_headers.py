@@ -59,13 +59,13 @@ def test_validate_required_headers():
 
 
 def test_validate_required_headers_missing():
-    found_headers = dict.fromkeys(("EEP", "Title", "Author", "Type"))
+    found_headers = dict.fromkeys(("Title", "Author", "Type"))
     warnings = [
         warning for (_, warning) in check_peps._validate_required_headers(found_headers)
     ]
     assert warnings == [
+        "Must have required header: EEP",
         "Must have required header: Status",
-        "Must have required header: Created",
     ], warnings
 
 

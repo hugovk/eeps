@@ -61,7 +61,7 @@ def generate_subindices(
             continue  # don't create an empty, title-less sub-index page
         subindex_intro = f"""\
 This is the index of all EuroPython Enhancement Proposals (EEPs) labelled
-under the '{subindex.title()}' topic. This is a sub-index of :pep:`0`,
+under the '{subindex.title()}' topic. This is a sub-index of :eep:`0`,
 the EEP index.
 
 {additional_description}

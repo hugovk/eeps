@@ -1,0 +1,23 @@
+EEP: 602
+Title: Annual Release Cycle for EuroPython
+Status: Active
+Type: Process
+
+
+Abstract
+========
+
+This document describes when EuroPython takes place.
+
+
+Implementation
+==============
+
+July is good, yeah?
+
+
+Copyright
+=========
+
+This document is placed in the public domain or under the
+CC0-1.0-Universal license, whichever is more permissive.

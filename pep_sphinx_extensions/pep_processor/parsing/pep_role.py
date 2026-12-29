@@ -3,7 +3,7 @@ from sphinx import roles
 
 
 class PEPRole(roles.ReferenceRole):
-    """Override the :pep: role"""
+    """The :eep: role, linking to EEPs on this site"""
 
     def run(self) -> tuple[list[nodes.Node], list[nodes.system_message]]:
         # Get PEP URI from role text.
@@ -12,7 +12,7 @@ class PEPRole(roles.ReferenceRole):
             pep_num = int(pep_str)
         except ValueError:
             msg = self.inliner.reporter.error(
-                f"invalid PEP number {self.target}", line=self.lineno
+                f"invalid EEP number {self.target}", line=self.lineno
             )
             prb = self.inliner.problematic(self.rawtext, self.rawtext, msg)
             return [prb], [msg]
