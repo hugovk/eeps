@@ -12,7 +12,8 @@ EuroPython-Location: Kraków
 Abstract
 ========
 
-This document describes the development and release schedule for EuroPython 2027.
+This document describes the development and release schedule for
+`EuroPython 2027 <https://ep2027.europython.eu/>`__.
 
 Release manager and crew
 ========================
