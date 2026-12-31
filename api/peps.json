@@ -1,0 +1,60 @@
+{
+ "602": {
+  "number": 602,
+  "title": "Annual Release Cycle for EuroPython",
+  "authors": "",
+  "discussions_to": null,
+  "status": "Active",
+  "type": "Process",
+  "topic": "",
+  "created": null,
+  "python_version": null,
+  "post_history": null,
+  "resolution": null,
+  "requires": null,
+  "replaces": null,
+  "superseded_by": null,
+  "author_names": [],
+  "url": "https://hugovk.dev/eeps/eep-0602/"
+ },
+ "2027": {
+  "number": 2027,
+  "title": "EuroPython 2027",
+  "authors": "Hugo van Kemenade",
+  "discussions_to": null,
+  "status": "Active",
+  "type": "Informational",
+  "topic": "release",
+  "created": "31-Dec-2026",
+  "python_version": null,
+  "post_history": null,
+  "resolution": null,
+  "requires": null,
+  "replaces": null,
+  "superseded_by": null,
+  "author_names": [
+   "Hugo van Kemenade"
+  ],
+  "url": "https://hugovk.dev/eeps/eep-2027/"
+ },
+ "0": {
+  "number": 0,
+  "title": "Index of EuroPython Enhancement Proposals (EEPs)",
+  "authors": "The EEP Editors",
+  "discussions_to": null,
+  "status": "Active",
+  "type": "Informational",
+  "topic": "",
+  "created": "13-Jul-2000",
+  "python_version": null,
+  "post_history": null,
+  "resolution": null,
+  "requires": null,
+  "replaces": null,
+  "superseded_by": null,
+  "author_names": [
+   "The EEP Editors"
+  ],
+  "url": "https://hugovk.dev/eeps/eep-0000/"
+ }
+}

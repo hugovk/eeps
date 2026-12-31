@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>EEP 2027 – EuroPython 2027 | EEPs</title>
+    <link rel="icon" href="../_static/ep.png" sizes="32x32">
+    <link rel="icon" href="../_static/ep.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://hugovk.dev/eeps/eep-2027/">
+    <link rel="stylesheet" href="../pagefind/pagefind-component-ui.css" type="text/css">
+    <link rel="stylesheet" href="../_static/style.css" type="text/css">
+    <link rel="stylesheet" href="../_static/mq.css" type="text/css">
+    <link rel="stylesheet" href="../_static/pygments.css" type="text/css" media="(prefers-color-scheme: light)" id="pyg-light">
+    <link rel="stylesheet" href="../_static/pygments_dark.css" type="text/css" media="(prefers-color-scheme: dark)" id="pyg-dark">
+    <link rel="alternate" type="application/rss+xml" title="Latest EEPs" href="https://hugovk.dev/eeps/peps.rss">
+    <meta property="og:title" content='EEP 2027 – EuroPython 2027 | EEPs'>
+    <meta property="og:description" content="This document describes the development and release schedule for EuroPython 2027.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://hugovk.dev/eeps/eep-2027/">
+    <meta property="og:site_name" content="EuroPython Enhancement Proposals (EEPs)">
+    <meta property="og:image" content="https://hugovk.dev/eeps/_static/og-image.png">
+    <meta property="og:image:alt" content="EuroPython EEPs">
+    <meta property="og:image:width" content="200">
+    <meta property="og:image:height" content="200">
+    <meta name="description" content="This document describes the development and release schedule for EuroPython 2027.">
+    <meta name="theme-color" content="#3776ab">
+</head>
+<body>
+    
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-sun-half" viewBox="0 0 24 24" pointer-events="all">
+    <title>Following system colour scheme</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 3v18m0-12l4.65-4.65M12 14.3l7.37-7.37M12 19.6l8.85-8.85"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24" pointer-events="all">
+    <title>Selected dark colour scheme</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24" pointer-events="all">
+    <title>Selected light colour scheme</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+</svg>
+    <script>
+
+        document.documentElement.dataset.colour_scheme = localStorage.getItem("colour_scheme") || "auto"
+    </script>
+    <section id="pep-page-section">
+        <header>
+            <h1 data-pagefind-ignore>EuroPython Enhancement Proposals</h1>
+            <ul class="breadcrumbs">
+                <li><a href="https://www.python.org/" title="The Python Programming Language">Python</a> &raquo; </li>
+                <li><a href="../" title="EuroPython Enhancement Proposals (EEPs)">EEP Index</a> &raquo; </li>
+                <li>EEP 2027</li>
+            </ul>
+            <button id="colour-scheme-cycler" onClick="setColourScheme(nextColourScheme())">
+                <svg aria-hidden="true" class="colour-scheme-icon-when-auto"><use href="#svg-sun-half"></use></svg>
+                <svg aria-hidden="true" class="colour-scheme-icon-when-dark"><use href="#svg-moon"></use></svg>
+                <svg aria-hidden="true" class="colour-scheme-icon-when-light"><use href="#svg-sun"></use></svg>
+                <span class="visually-hidden">Toggle light / dark / auto colour theme</span>
+            </button>
+        </header>
+        
+        <div id="mobile-search" class="mobile-search-container">
+            <pagefind-searchbox hide-shortcut style="font-family: inherit"></pagefind-searchbox>
+        </div>
+        
+        <main data-pagefind-body>
+            
+            <span data-pagefind-meta="title:EEP 2027 – EuroPython 2027" data-pagefind-weight="10" class="visually-hidden">EEP 2027 – EuroPython 2027</span>
+            <section id="pep-content">
+<h1 class="page-title">EEP 2027 – EuroPython 2027</h1>
+<dl class="rfc2822 field-list simple">
+<dt class="field-odd">Author<span class="colon">:</span></dt>
+<dd class="field-odd">Hugo van Kemenade</dd>
+<dt class="field-even">Status<span class="colon">:</span></dt>
+<dd class="field-even"><abbr title="Currently valid informational guidance, or an in-use process">Active</abbr></dd>
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><abbr title="Non-normative EEP containing background, guidelines or other information relevant to the Python ecosystem">Informational</abbr></dd>
+<dt class="field-even">Topic<span class="colon">:</span></dt>
+<dd class="field-even"><a class="reference external" href="../topic/release/">Release</a></dd>
+<dt class="field-odd">Created<span class="colon">:</span></dt>
+<dd class="field-odd">31-Dec-2026</dd>
+<dt class="field-even">EuroPython-Version<span class="colon">:</span></dt>
+<dd class="field-even">2027</dd>
+<dt class="field-odd">EuroPython-Location<span class="colon">:</span></dt>
+<dd class="field-odd">Kraków</dd>
+</dl>
+<hr class="docutils" />
+<section id="contents">
+<details><summary>Table of Contents</summary><ul class="simple">
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#release-manager-and-crew">Release manager and crew</a></li>
+<li><a class="reference internal" href="#release-schedule">Release schedule</a><ul>
+<li><a class="reference internal" href="#planning">Planning</a></li>
+<li><a class="reference internal" href="#conference-week">Conference week</a></li>
+<li><a class="reference internal" href="#post-conference">Post conference</a></li>
+<li><a class="reference internal" href="#source-only-security-fix-releases">Source-only security fix releases</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#copyright">Copyright</a></li>
+</ul>
+</details></section>
+<section id="abstract">
+<h2><a class="toc-backref" href="#abstract" role="doc-backlink">Abstract</a></h2>
+<p>This document describes the development and release schedule for
+<a class="reference external" href="https://ep2027.europython.eu/">EuroPython 2027</a>.</p>
+</section>
+<section id="release-manager-and-crew">
+<h2><a class="toc-backref" href="#release-manager-and-crew" role="doc-backlink">Release manager and crew</a></h2>
+<ul class="simple">
+<li>Chair: Artur Czepiel</li>
+<li>Vice chair: Hugo van Kemenade</li>
+<li>Board member: Daria Linhart Grudzień</li>
+<li>Board member: George Margaritis</li>
+<li>Board member: Jake Balas</li>
+<li>Board member: Kshitijaa Jaglan</li>
+<li>Organisers: <a class="reference external" href="https://ep2026.europython.eu/thank-you/">dozens</a></li>
+<li>Onsite volunteers: <a class="reference external" href="https://ep2026.europython.eu/volunteering/">dozens more</a></li>
+</ul>
+</section>
+<section id="release-schedule">
+<h2><a class="toc-backref" href="#release-schedule" role="doc-backlink">Release schedule</a></h2>
+<section id="planning">
+<h3><a class="toc-backref" href="#planning" role="doc-backlink">Planning</a></h3>
+<p>The dates below use a 8-month development period that results in a 12-month
+release cadence between conferences, as defined by <a class="pep reference internal" href="../eep-0602/" title="EEP 602 – Annual Release Cycle for EuroPython">EEP 602</a>.</p>
+<p>Actual:</p>
+<ul class="simple">
+<li>EuroPython Society General Assembly: Sunday, 2026-12-13</li>
+<li>Dates and location announced: Wed, 2026-12-30</li>
+<li>Sponsor packages open: Wed 2026-12-30</li>
+</ul>
+<p>Expected:</p>
+<ul class="simple">
+<li>Volunteer and organiser sign-ups open: TBA, 2027-xx-xx</li>
+<li>EuroPython CFP start (alpha 1): TBA, 2027-01-xx</li>
+<li>EuroPython CFP end (beta 1, feature freeze): TBA, 2027-xx-xx</li>
+<li>Community voting start: TBA, 2027-xx-xx</li>
+<li>Community voting end: TBA, 2027-xx-xx</li>
+<li>Tickets on sale: TBA, 2027-01-xx</li>
+<li>Financial aid applications open: TBA, 2027-01-xx</li>
+<li>Financial aid grant notifications: TBA, 2027-xx-xx</li>
+<li>Speaker notifications: TBA, 2027-xx-xx</li>
+<li>Financial aid applications close: TBA, 2027-xx-xx</li>
+<li>Schedule published (release candidate): TBA, 2027-xx-xx</li>
+<li>Sponsor sign-up deadline: TBA, 2027-xx-xx</li>
+<li>Late bird tickets on sale: Monday, 2027-06-28</li>
+</ul>
+</section>
+<section id="conference-week">
+<h3><a class="toc-backref" href="#conference-week" role="doc-backlink">Conference week</a></h3>
+<p>Expected:</p>
+<ul class="simple">
+<li>EuroPython tutorial 1: Monday, 2027-07-19</li>
+<li>EuroPython tutorial 2: Tuesday, 2027-07-20</li>
+<li>EuroPython talks 1 (final): Wednesday, 2027-07-21</li>
+<li>EuroPython talks 2: Thursday, 2027-07-22</li>
+<li>EuroPython talks 3: Friday, 2027-07-23</li>
+<li>EuroPython sprints 1 (bugfix): Saturday, 2027-07-24</li>
+<li>EuroPython sprints 2: Sunday, 2027-07-25</li>
+</ul>
+</section>
+<section id="post-conference">
+<h3><a class="toc-backref" href="#post-conference" role="doc-backlink">Post conference</a></h3>
+<p>Expected:</p>
+<ul class="simple">
+<li>Recordings published (2027.1): TBA, 2027-xx-xx</li>
+<li>Post-conference survey (end of life): TBA, 2027-xx-xx</li>
+</ul>
+</section>
+<section id="source-only-security-fix-releases">
+<h3><a class="toc-backref" href="#source-only-security-fix-releases" role="doc-backlink">Source-only security fix releases</a></h3>
+<p>Provided irregularly on an as-needed basis.</p>
+</section>
+</section>
+<section id="copyright">
+<h2><a class="toc-backref" href="#copyright" role="doc-backlink">Copyright</a></h2>
+<p>This document is placed in the public domain or under the
+CC0-1.0-Universal license, whichever is more permissive.</p>
+</section>
+</section>
+
+        </main>
+        <nav id="pep-sidebar">
+            <pagefind-searchbox shortcut="/" style="font-family: inherit"></pagefind-searchbox>
+            <h2>Contents</h2>
+            <ul>
+<li><a class="reference internal" href="#abstract">Abstract</a></li>
+<li><a class="reference internal" href="#release-manager-and-crew">Release manager and crew</a></li>
+<li><a class="reference internal" href="#release-schedule">Release schedule</a><ul>
+<li><a class="reference internal" href="#planning">Planning</a></li>
+<li><a class="reference internal" href="#conference-week">Conference week</a></li>
+<li><a class="reference internal" href="#post-conference">Post conference</a></li>
+<li><a class="reference internal" href="#source-only-security-fix-releases">Source-only security fix releases</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#copyright">Copyright</a></li>
+</ul>
+
+            <br>
+            <a id="source" href="https://github.com/hugovk/eeps/blob/main/eeps/eep-2027.rst?plain=1">Page Source (GitHub)</a>
+        </nav>
+        <footer id="pep-page-footer">
+            <p>Source: <a href="https://github.com/hugovk/eeps/blob/main/eeps/eep-2027.rst">https://github.com/hugovk/eeps/blob/main/eeps/eep-2027.rst</a></p>
+            <p>Last modified: <a href="https://github.com/hugovk/eeps/commits/main/eeps/eep-2027.rst">2026-12-31 11:08:45 UTC</a></p>
+        </footer>
+    </section>
+    <script src="../_static/colour_scheme.js"></script>
+    <script src="../_static/wrap_tables.js"></script>
+    <script src="../_static/sticky_banner.js"></script>
+    <script src="../pagefind/pagefind-component-ui.js" type="module"></script>
+</body>
+</html>

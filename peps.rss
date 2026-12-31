@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Newest EEPs</title>
+    <link>https://hugovk.dev/eeps/</link>
+    <description>Newest EuroPython Enhancement Proposals (EEPs).</description>
+    <atom:link href="https://hugovk.dev/eeps/peps.rss" rel="self"/>
+    <docs>https://cyber.harvard.edu/rss/rss.html</docs>
+    <language>en</language>
+    <lastBuildDate>Thu, 31 Dec 2026 11:09:30 GMT</lastBuildDate>
+    <item>
+      <title>EEP 2027: EuroPython 2027</title>
+      <link>https://hugovk.dev/eeps/eep-2027/</link>
+      <description>This document describes the development and release schedule for EuroPython 2027.</description>
+      <author>Hugo van Kemenade</author>
+      <guid isPermaLink="true">https://hugovk.dev/eeps/eep-2027/</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>EEP 0: Index of EuroPython Enhancement Proposals (EEPs)</title>
+      <link>https://hugovk.dev/eeps/eep-0000/</link>
+      <description>This EEP contains the index of all EuroPython Enhancement Proposals, known as EEPs.  EEP numbers are assigned by the EEP editors, and once assigned are never changed.  The version control history of the EEP texts represent their historical record.</description>
+      <author>The EEP Editors</author>
+      <guid isPermaLink="true">https://hugovk.dev/eeps/eep-0000/</guid>
+      <pubDate>Thu, 13 Jul 2000 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>EEP 602: Annual Release Cycle for EuroPython</title>
+      <link>https://hugovk.dev/eeps/eep-0602/</link>
+      <description>This document describes when EuroPython takes place.</description>
+      <author></author>
+      <guid isPermaLink="true">https://hugovk.dev/eeps/eep-0602/</guid>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
