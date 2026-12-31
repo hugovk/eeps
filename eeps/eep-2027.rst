@@ -45,18 +45,18 @@ Expected:
 
 - Sponsor packages open: TBA, 2027-xx-xx
 - Volunteer and organiser sign-ups open: TBA, 2027-xx-xx
-- EuroPython CFP start (alpha 1): TBA, 2027-xx-xx
+- EuroPython CFP start (alpha 1): TBA, 2027-01-xx
 - EuroPython CFP end (beta 1, feature freeze): TBA, 2027-xx-xx
 - Community voting start: TBA, 2027-xx-xx
 - Community voting end: TBA, 2027-xx-xx
-- Tickets on sale: TBA, 2027-xx-xx
-- Financial aid applications open: TBA, 2027-xx-xx
+- Tickets on sale: TBA, 2027-01-xx
+- Financial aid applications open: TBA, 2027-01-xx
 - Financial aid grant notifications: TBA, 2027-xx-xx
 - Speaker notifications: TBA, 2027-xx-xx
 - Financial aid applications close: TBA, 2027-xx-xx
 - Schedule published (release candidate): TBA, 2027-xx-xx
 - Sponsor sign-up deadline: TBA, 2027-xx-xx
-- Late bird tickets on sale: TBA, 2027-xx-xx
+- Late bird tickets on sale: Monday, 2027-06-28
 
 
 Conference week
