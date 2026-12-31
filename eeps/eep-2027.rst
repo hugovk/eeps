@@ -40,11 +40,11 @@ release cadence between conferences, as defined by :eep:`602`.
 Actual:
 
 - EuroPython Society General Assembly: Sunday, 2026-12-13
-- Dates and location announced: TBA, 2026-12-xx
+- Dates and location announced: Wed, 2026-12-30
+- Sponsor packages open: Wed 2026-12-30
 
 Expected:
 
-- Sponsor packages open: TBA, 2027-xx-xx
 - Volunteer and organiser sign-ups open: TBA, 2027-xx-xx
 - EuroPython CFP start (alpha 1): TBA, 2027-01-xx
 - EuroPython CFP end (beta 1, feature freeze): TBA, 2027-xx-xx
