@@ -4,7 +4,7 @@ Author: Hugo van Kemenade
 Status: Active
 Type: Informational
 Topic: Release
-Created: 16-Dec-2026
+Created: 31-Dec-2026
 EuroPython-Version: 2027
 EuroPython-Location: Kraków
 
